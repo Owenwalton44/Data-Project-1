@@ -74,6 +74,52 @@ exits with a non-zero status if any test fails.
 | Loading | `test_load_writes_expected_columns_and_values` |
 | Complete pipeline | `test_full_pipeline_on_sample_produces_expected_summary` |
 
+## Run the published image (no build needed)
+
+The image is published to the GitHub Container Registry with a version tag
+([package page](https://github.com/Owenwalton44/Data-Project-1/pkgs/container/wine-etl)).
+
+PowerShell (Windows):
+
+```powershell
+docker run --rm -v "${PWD}/output:/app/output" ghcr.io/owenwalton44/wine-etl:1.0.0
+```
+
+macOS / Linux / Git Bash:
+
+```bash
+docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/owenwalton44/wine-etl:1.0.0
+```
+
+Tests run from the published image too: `docker run --rm ghcr.io/owenwalton44/wine-etl:1.0.0 pytest -v`
+
+The image is built for `linux/amd64`.
+
+How it was published:
+
+```bash
+docker build --provenance=false --sbom=false -t wine-etl .
+docker tag wine-etl ghcr.io/owenwalton44/wine-etl:1.0.0
+docker login ghcr.io -u owenwalton44          # password = GitHub token with write:packages
+docker push ghcr.io/owenwalton44/wine-etl:1.0.0
+```
+
+## Cloud run (AWS EC2)
+
+The published image was run on an AWS EC2 instance (Amazon Linux 2023, t3.micro):
+
+```bash
+sudo dnf install -y docker && sudo systemctl start docker && sudo usermod -aG docker ec2-user
+# log out and back in, then:
+mkdir output
+docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/owenwalton44/wine-etl:1.0.0
+hostname && ls -l output && cat output/wine_summary.csv
+```
+
+Evidence of the run and the saved output on the instance:
+
+![EC2 run](assets/ec2-run.png)
+
 ## Output
 
 **Location:** `output/wine_summary.csv` on the host (`/app/output/wine_summary.csv` inside the
