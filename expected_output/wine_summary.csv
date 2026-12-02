@@ -1,0 +1,14 @@
+wine_type,quality,avg_alcohol,wine_count
+red,3,9.96,10
+red,4,10.27,53
+red,5,9.89,577
+red,6,10.66,535
+red,7,11.49,167
+red,8,12.16,17
+white,3,10.34,20
+white,4,10.2,153
+white,5,9.86,1175
+white,6,10.65,1788
+white,7,11.52,689
+white,8,11.88,131
+white,9,12.18,5
