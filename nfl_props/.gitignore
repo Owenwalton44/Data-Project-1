@@ -1,7 +1,0 @@
-.env
-.venv/
-cache/
-output/
-history/
-__pycache__/
-.pytest_cache/
